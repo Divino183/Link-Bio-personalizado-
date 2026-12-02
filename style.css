@@ -63,22 +63,6 @@ body {
 }
 
 .avatar {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  width: 92px;
-  height: 92px;
-  flex: 0 0 90px;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
-  animation: girar 1.5s linear infinite;
-  margin-bottom: 20px;
-}
-
-.avatar img {
   width: 90px;
   height: 90px;
   max-width: none;
@@ -255,12 +239,6 @@ body {
 /* pausa ao passar o mouse (opcional, mas melhora a leitura) */
 .link-button.is-scrolling:hover .marquee {
   animation-play-state: paused;
-}
-
-@keyframes girar {
-  100%{
-    filter: hue-rotate(360deg);
-  }
 }
 
 @keyframes marqueeScroll {
