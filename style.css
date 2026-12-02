@@ -8,7 +8,7 @@
 :root[data-theme="light"] {
   --bg-color: #f5f5f5;
   --text-color: #1a1a1a;
-  --secondary-text: #666;
+  --secondary-text: #626060;
   --card-bg: #ffffff;
 }
 
@@ -28,14 +28,14 @@ body {
   right: 20px;
   z-index: 1000;
   background: none;
-  border: none;
+  border: 1px solid magenta;
   cursor: pointer;
   font-size: 17px;
   color: var(--text-color);
   padding: 10px;
   border-radius: 50%;
-  width: 35px;
-  height: 35px;
+  width: 25px;
+  height: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,23 +63,29 @@ body {
 }
 
 .avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  padding: 3px;
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 92px;
+  height: 92px;
+  flex: 0 0 90px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+  animation: girar 1.5s linear infinite;
+  margin-bottom: 20px;
 }
 
-.avatar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border: 2px solid transparent;
+.avatar img {
+  width: 90px;
+  height: 90px;
+  max-width: none;
+  display: block;
+  flex: 0 0 80px;
+  object-fit: cover;
   border-radius: 50%;
-  animation: rgbBorder 3s linear infinite;
 }
 
 .profile-info h1 {
@@ -92,6 +98,12 @@ body {
   color: var(--secondary-text);
   font-size: 14px;
   font-style: italic;
+}
+
+.profile-info span {
+  position: relative;
+  right: 0;
+  width: 100%;
 }
 
 .content {
@@ -179,6 +191,7 @@ body {
 
 .link-button {
   width: 100%;
+  box-sizing: border-box;   /* evita estourar por causa do padding */
   padding: 15px;
   border: none;
   border-radius: 10px;
@@ -191,29 +204,84 @@ body {
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
+
+  /* layout interno: ícone fixo + texto rolável */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ícone nunca encolhe nem rola */
+.links-container i,
+.link-button i {
+  flex: 0 0 auto;
+  padding: 0 15px;
+  font-weight: bold;
+}
+
+/* "janela" onde o texto aparece */
+.link-text {
+  flex: 0 1 auto;
+  min-width: 0;          /* permite encolher dentro do flex */
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* o clone só existe para o loop; sem scroll, esconde */
+.link-button:not(.is-scrolling) .marquee-item[aria-hidden="true"] {
+  display: none;
+}
+
+/* ----- só quando há overflow ----- */
+.link-button.is-scrolling .marquee-item {
+  padding-right: 50px;   /* espaço entre o fim de um e o início do outro */
+}
+
+.link-button.is-scrolling .marquee {
+  animation: marqueeScroll linear infinite;
+}
+
+/* pausa ao passar o mouse (opcional, mas melhora a leitura) */
+.link-button.is-scrolling:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes girar {
+  100%{
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
 .link-button::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   border: 2px solid transparent;
   border-radius: 10px;
   animation: rgbBorder 3s linear infinite;
-}
-
-.links-container i {
-  padding: 0 15px;
-  font-weight: bold;
+  pointer-events: none;
 }
 
 @keyframes rgbBorder {
-  0% { border-color: #ff0000; }
-  33% { border-color: #00ff00; }
-  66% { border-color: #0000ff; }
+  0%   { border-color: #ff0000; }
+  33%  { border-color: #00ff00; }
+  66%  { border-color: #0000ff; }
   100% { border-color: #ff0000; }
 }
 
@@ -233,13 +301,13 @@ body {
   }
 
   .links-container {
-    width: 50%;
-    margin-left: 40%;
+    width: 62%;
+    margin: 0 40%;
   }
 
   .video-container {
-    width: 100%
-    height: 400%;
+    width: 100%;
+    height: auto;
     padding-top: 180.0%;
   }
 }
